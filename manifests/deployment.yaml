@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: myapi
-          image: ghcr.io/sometingsarewong-art/myapi:0a6f616450fd23591113bf161c5c15e96d806a20
+          image: ghcr.io/sometingsarewong-art/myapi:64dc205250371987c1f653e88fcb7792be97c7c6
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
