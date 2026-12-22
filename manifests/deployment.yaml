@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapi
+spec:
+  replicas: 1
+  # Only one process may write listings.json at a time.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: myapi
+  template:
+    metadata:
+      labels:
+        app: myapi
+    spec:
+      containers:
+        - name: myapi
+          image: ghcr.io/sometingsarewong-art/myapi:68c35c935480a1d2ca906d3cc95b9064b390763c
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: data
+              mountPath: /app/App_Data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: myapi-data
